@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### 3.3.1 (2026-12-08)
+
+
+### Bug Fixes
+
+* stop issue intake from processing pull requests ([#596](https://github.com/surveyjs/survey-pdf/issues/596)) ([6b03d49](https://github.com/surveyjs/survey-pdf/commit/6b03d490b0b6b0c77038733271c42ed4dec6c5ba))
+
 ## [3.3.0](https://github.com/surveyjs/survey-pdf/compare/v3.2.8...v3.3.0) (2026-12-02)
 
 ### 3.2.8 (2026-11-26)
