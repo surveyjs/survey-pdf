@@ -194,14 +194,17 @@ export class FlatPanel<T extends PanelModel = PanelModel, S extends IPanelStyle 
                 nextMarginLeft += width + gap;
             }
             currPoint.xLeft = this.controller.margins.left;
-            if (rowContainers.length !== 0) {
-                const rowRect = SurveyHelper.mergeRects(...rowContainers);
+            // A question with nothing to draw leaves its container at 0,0.
+            // Merging that rect would place every following row at the top of the page.
+            const sizedContainers = rowContainers.filter((brick: ContainerBrick) => !brick.isEmpty);
+            if (sizedContainers.length !== 0) {
+                const rowRect = SurveyHelper.mergeRects(...sizedContainers);
                 const yBot = rowRect.yBot;
                 currPoint.yTop = yBot;
-                rowContainers.forEach((brick: ContainerBrick) => {
+                sizedContainers.forEach((brick: ContainerBrick) => {
                     brick.fitToHeight(rowRect.yBot - rowRect.yTop);
                 });
-                rowContainers.forEach((elementFlat: ContainerBrick) => rowsFlats.push(...elementFlat.getBricks()));
+                sizedContainers.forEach((elementFlat: ContainerBrick) => rowsFlats.push(...elementFlat.getBricks()));
                 rowsFlats.push(SurveyHelper.createRowlineFlat(currPoint, this.controller));
                 currPoint.xLeft = point.xLeft;
                 currPoint.yTop += this.getGapBetweenRows();
