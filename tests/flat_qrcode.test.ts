@@ -1,4 +1,4 @@
-import { test, expect, vi } from 'vitest';
+import { test, expect } from 'vitest';
 import { createQrCodeMatrix, QuestionQrCodeModel } from 'survey-core';
 import { SurveyPDF } from '../src/survey';
 import { DocController } from '../src/doc_controller';
@@ -46,11 +46,18 @@ test('Check QR code brick does not exceed the page width', async () => {
     expect(bricks[0].height).toBeCloseTo(availableWidth);
 });
 
-test('Check QR code without text or with too long text', async () => {
-    expect((await generateBricks({ elements: [{ type: 'qrcode', name: 'q1' }] })).bricks).toHaveLength(0);
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    expect((await generateBricks({ elements: [{ type: 'qrcode', name: 'q1', text: 'a'.repeat(3000) }] })).bricks).toHaveLength(0);
-    warn.mockRestore();
+test('Check QR code without text or with too long text collapses like an empty image', async () => {
+    for (const text of [undefined, 'a'.repeat(3000)]) {
+        const { bricks, controller } = await generateBricks({ elements: [{ type: 'qrcode', name: 'q1', text: text, qrSize: 160 }] });
+        expect(bricks).toHaveLength(1);
+        expect(bricks[0].width).toBeCloseTo(SurveyHelper.getPageAvailableWidth(controller));
+        expect(bricks[0].height).toBeCloseTo(0);
+        expect(bricks[0]['options'].matrix).toBeNull();
+        const rects: Array<any> = [];
+        controller.doc.rect = <any>(() => rects.push(true));
+        await bricks[0].renderInteractive();
+        expect(rects).toHaveLength(0);
+    }
 });
 
 test('Check QR code with piped text', async () => {
@@ -98,6 +105,32 @@ test('Check QR code brick render', async () => {
     });
     expect(painted).toEqual(matrix);
     expect(darkRects.length).toBeLessThan(matrix.reduce((count, row) => count + row.filter(cell => cell).length, 0));
+});
+
+test('Check questions after an empty QR code stay below the code', async () => {
+    const survey: SurveyPDF = new SurveyPDF({
+        title: 'Survey New Design Test',
+        elements: [
+            { type: 'qrcode', name: 'qr-link', text: 'https://surveyjs.io', qrSize: 160 },
+            { type: 'text', name: 'ticket', title: 'Ticket number' },
+            { type: 'qrcode', name: 'qr-ticket', text: 'https://example.com/tickets/{ticket}', qrSize: 160 },
+            { type: 'qrcode', name: 'qr-empty', qrSize: 160 },
+            { type: 'text', name: 'name', title: 'Text' },
+            { type: 'text', name: 'email', title: 'Text Email' }
+        ]
+    }, TestHelper.defaultOptions);
+    const bricks: { [name: string]: Array<any> } = {};
+    survey.onRenderQuestion.add((_, options) => {
+        bricks[options.question.name] = options.bricks;
+    });
+    await survey.raw();
+    expect(bricks['qr-empty']).toHaveLength(1);
+    expect(bricks['qr-empty'][0].contentRect.height).toBeCloseTo(0);
+    expect(bricks['ticket'][0].yTop).toBeGreaterThanOrEqual(bricks['qr-link'][0].yBot);
+    expect(bricks['qr-ticket'][0].yTop).toBeGreaterThanOrEqual(bricks['ticket'][0].yBot);
+    expect(bricks['qr-empty'][0].yTop).toBeGreaterThanOrEqual(bricks['qr-ticket'][0].yBot);
+    expect(bricks['name'][0].yTop).toBeGreaterThanOrEqual(bricks['qr-empty'][0].yBot);
+    expect(bricks['email'][0].yTop).toBeGreaterThanOrEqual(bricks['name'][0].yBot);
 });
 
 test('Check QR code in a generated PDF', async () => {

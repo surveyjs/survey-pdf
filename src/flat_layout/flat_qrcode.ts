@@ -10,12 +10,14 @@ export class FlatQrCode extends FlatQuestion<QuestionQrCodeModel> {
     public static margin: number = 4;
     protected question: QuestionQrCodeModel;
     public async generateFlatsContent(point: IPoint): Promise<IPdfBrick[]> {
-        const matrix = createQrCodeMatrix(this.question.renderedText);
-        if (!matrix) return [];
         const availableWidth = SurveyHelper.getPageAvailableWidth(this.controller);
+        const matrix = createQrCodeMatrix(this.question.renderedText);
+        // Same as an Image with imageHeight "auto" and no imageLink: a zero-height row, not a reserved box.
+        if (!matrix) {
+            return [new QrCodeBrick(this.controller, SurveyHelper.createRect(point, availableWidth, 0), { matrix: null, margin: FlatQrCode.margin })];
+        }
         const size = Math.min(SurveyHelper.parseWidth(this.question.renderedSize.toString(), availableWidth, 1, 'px'), availableWidth);
-        const rect = SurveyHelper.createRect(point, size, size);
-        return [new QrCodeBrick(this.controller, rect, { matrix: matrix, margin: FlatQrCode.margin })];
+        return [new QrCodeBrick(this.controller, SurveyHelper.createRect(point, size, size), { matrix: matrix, margin: FlatQrCode.margin })];
     }
 }
 

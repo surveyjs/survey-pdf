@@ -2,7 +2,7 @@ import { IPdfBrickOptions, PdfBrick } from './pdf_brick';
 import { DocController, IRect } from '../doc_controller';
 
 export interface IQrCodeBrickOptions extends IPdfBrickOptions {
-    matrix: Array<Array<boolean>>;
+    matrix: Array<Array<boolean>> | null;
     margin: number;
 }
 
@@ -12,6 +12,7 @@ export class QrCodeBrick extends PdfBrick {
     }
     public async renderInteractive(): Promise<void> {
         const matrix = this.options.matrix;
+        if (!matrix) return;
         const margin = this.options.margin;
         const size = Math.min(this.contentRect.width, this.contentRect.height);
         const cellSize = size / (matrix.length + margin * 2);
