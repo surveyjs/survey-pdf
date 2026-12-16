@@ -60,6 +60,15 @@ test('Check QR code without text or with too long text collapses like an empty i
     }
 });
 
+test('Check QR code uses version, error correction and margin', async () => {
+    const { bricks } = await generateBricks({
+        elements: [{ type: 'qrcode', name: 'q1', text: 'https://surveyjs.io', version: 5, errorCorrection: 'H', margin: 1 }]
+    });
+    expect(bricks[0]['options'].margin).toBe(1);
+    expect(bricks[0]['options'].matrix).toEqual(createQrCodeMatrix('https://surveyjs.io', { version: 5, errorCorrection: 'H' }));
+    expect(bricks[0]['options'].matrix).not.toEqual(createQrCodeMatrix('https://surveyjs.io'));
+});
+
 test('Check QR code with piped text', async () => {
     const { bricks } = await generateBricks({
         elements: [
