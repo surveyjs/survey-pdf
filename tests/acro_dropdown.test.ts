@@ -6,6 +6,7 @@ import { SurveyPDF } from '../src/survey';
 import { DocController } from '../src/doc_controller';
 import { FlatDropdown } from '../src/flat_layout/flat_dropdown';
 import { TestHelper } from '../src/helper_test';
+import { fonts } from './custom_fonts';
 let __dummy_dd = new FlatDropdown(null, null, null);
 
 test('Check dropdown readonly', async () => {
@@ -88,4 +89,25 @@ test('Dropdown display value with rtl', async () => {
     controller['_isRTL'] = true;
     await survey['renderSurvey'](controller);
     expect(controller.doc.internal.acroformPlugin.acroFormDictionaryRoot.Fields[0].value).toBe('1 eulaV');
+});
+test('Dropdown field uses custom font for Turkish value', async () => {
+    DocController.addFont('Roboto', fonts.thin, 'normal');
+    DocController.addFont('Roboto', fonts.medium, 'bold');
+    const json: any = {
+        questions: [
+            {
+                name: 'dropdown_custom_font',
+                type: 'dropdown',
+                defaultValue: 'Diğer',
+                choices: ['Diğer']
+            }
+        ]
+    };
+    const options = { ...TestHelper.defaultOptions, fontName: 'Roboto' };
+    const survey: SurveyPDF = new SurveyPDF(json, options);
+    const controller: DocController = new DocController(options);
+    await survey['renderSurvey'](controller);
+    const field = controller.doc.internal.acroformPlugin.acroFormDictionaryRoot.Fields[0];
+    expect(field.fontName).toBe('Roboto');
+    expect(field.isUnicode).toBe(true);
 });

@@ -117,6 +117,7 @@
 								"yBot": 107.84645669291339,
 								"style": {
 									"fontSize": 12,
+									"fontName": "helvetica",
 									"fontStyle": "normal",
 									"lineHeight": 18,
 									"fontColor": "#1c1b20",
@@ -208,6 +209,7 @@
 								"yBot": 156.5964566929134,
 								"style": {
 									"fontSize": 12,
+									"fontName": "helvetica",
 									"fontStyle": "normal",
 									"lineHeight": 18,
 									"fontColor": "#1c1b20",

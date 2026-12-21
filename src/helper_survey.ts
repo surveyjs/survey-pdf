@@ -226,6 +226,9 @@ export class SurveyHelper {
     }
     public static getPatchedTextStyle<T extends ITextStyle = ITextStyle>(controller: DocController, style?: Readonly<T>): T & Required<ITextStyle> {
         const newStyle = SurveyHelper.mergeObjects(SurveyHelper.getDefaultTextStyle(controller), style ?? {});
+        if(!newStyle.fontName) {
+            newStyle.fontName = controller.fontName;
+        }
         if(style && style.lineHeight == undefined) {
             newStyle.lineHeight = newStyle.fontSize;
         }
