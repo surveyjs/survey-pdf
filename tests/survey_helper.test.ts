@@ -614,3 +614,33 @@ cases.forEach(({ title, rect, borderRadius, expectedLines, mergeAngles }) => {
         expect(shape).toEqual(expectedLines);
     });
 });
+test('getPatchedTextStyle keeps default text style when properties are undefined', () => {
+    const controller = new DocController({ ...TestHelper.defaultOptions, fontName: 'Courier' });
+    controller.fontSize = 14;
+    const style = SurveyHelper.getPatchedTextStyle(controller, {
+        fontName: undefined,
+        fontSize: undefined,
+        fontStyle: undefined,
+        fontColor: undefined,
+        lineHeight: undefined
+    } as any);
+    expect(style.fontName).toBe('Courier');
+    expect(style.fontSize).toBe(14);
+    expect(style.fontStyle).toBe('normal');
+    expect(style.fontColor).toBe('#404040');
+    expect(style.lineHeight).toBe(14);
+});
+test('getPatchedTextStyle applies defined style values over defaults', () => {
+    const controller = new DocController(TestHelper.defaultOptions);
+    const style = SurveyHelper.getPatchedTextStyle(controller, {
+        fontName: 'Courier',
+        fontSize: 20,
+        fontStyle: 'bold',
+        fontColor: '#ff0000'
+    });
+    expect(style.fontName).toBe('Courier');
+    expect(style.fontSize).toBe(20);
+    expect(style.fontStyle).toBe('bold');
+    expect(style.fontColor).toBe('#ff0000');
+    expect(style.lineHeight).toBe(20);
+});

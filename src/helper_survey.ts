@@ -225,7 +225,18 @@ export class SurveyHelper {
         return dest;
     }
     public static getPatchedTextStyle<T extends ITextStyle = ITextStyle>(controller: DocController, style?: Readonly<T>): T & Required<ITextStyle> {
-        const newStyle = SurveyHelper.mergeObjects(SurveyHelper.getDefaultTextStyle(controller), style ?? {});
+        // mergeObjects copies undefined over defaults. Style inheritance uses that to
+        // cancel parent values such as selectbase zapfdingbats. When filling defaults,
+        // undefined means the property is unset and the document value must stay.
+        const definedStyle = {};
+        if(style) {
+            Object.keys(style).forEach(key => {
+                if((<any>style)[key] !== undefined) {
+                    (<any>definedStyle)[key] = (<any>style)[key];
+                }
+            });
+        }
+        const newStyle = SurveyHelper.mergeObjects(SurveyHelper.getDefaultTextStyle(controller), definedStyle);
         if(!newStyle.fontName) {
             newStyle.fontName = controller.fontName;
         }
