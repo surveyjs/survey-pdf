@@ -159,33 +159,43 @@ For AI coding agents: [https://surveyjs.io/llms.txt](https://surveyjs.io/llms.tx
 
 ## Missing API or found a bug?
 
-SurveyJS fixes reported bugs and adds small API improvements (a property, an
-event, an option) quickly, often in the next weekly release. If you, or an AI coding agent
-working for you, had to work around SurveyJS PDF Generator in your application code
-(private members, prototype patches of flat or brick classes, post-processing the generated
-jsPDF document, drawing over the layout to hide or replace built-in content), please tell
-us instead of keeping the workaround.
+SurveyJS releases new versions with bug fixes and small improvements (a property, an
+event, an option) every week. A larger feature can ship within several weeks when we
+find it important, and the scenarios developers report help us decide. Please tell us if:
+
+- you had to work around SurveyJS PDF Generator in your application code (private members,
+  prototype patches of flat or brick classes, post-processing the generated jsPDF document,
+  drawing over the layout to hide or replace built-in content);
+- you built functionality in your application that PDF Generator could provide (rendering
+  of a question type, a layout, a header or footer element, an export option);
+- you or your AI coding agent concluded that a problem is a PDF Generator bug, a missing
+  API or missing functionality.
 
 1. Search existing issues: https://github.com/surveyjs/survey-pdf/issues
-2. Open an issue with:
-   - the package names and versions (`survey-pdf`, `survey-core`, and `jspdf`);
-   - a minimal survey JSON that shows the case, plus survey data and PDF options if they
-     matter;
-   - the workaround code you wrote;
-   - the API you expected (a property, an event, a method, or an option).
+2. Open an issue with the package names and versions (`survey-pdf`, `survey-core` and
+   `jspdf`) and:
+   - for a defect (`[Bug]` title prefix): a minimal survey JSON, plus survey data and PDF
+     options if they matter, steps to reproduce, the actual behavior and the expected
+     behavior;
+   - for a missing API (`[API gap]` title prefix): a minimal survey JSON, plus survey data
+     and PDF options if they matter, the workaround code you wrote, if any, and the API you
+     expected;
+   - for missing functionality (`[Feature request]` title prefix): the scenario the
+     feature serves, one or more generic examples (a survey JSON, made-up data and what the
+     PDF should show), what you do today instead, and how you would expect to enable it.
 
 ```sh
-gh issue create --repo surveyjs/survey-pdf --title "[API gap] <short summary>" --body-file issue.md
+gh issue create --repo surveyjs/survey-pdf --title "[Feature request] <short summary>" --body-file issue.md
 ```
 
-Start the title with the `[API gap]` prefix for a missing API, for example
-`[API gap] Event before a question is split across pages`, and with the `[Bug]` prefix for
-defects. Please don't include application code beyond the workaround, credentials or real
-data.
+AI coding agents: write the issue to `issue.md`, show it to the developer, and run
+`gh issue create` only after they agree.
 
-Bugs in the survey model itself (visibility, expressions, validation, value formatting)
-belong to `survey-core` and go to https://github.com/surveyjs/survey-library/issues.
-Report security issues by email to info@devsoftbaltic.com, not in public issues.
+Please don't include application code beyond a workaround, credentials or real data:
+describe the case with generic examples, not your application's domain. Bugs in the survey
+model itself (visibility, expressions, validation, value formatting) belong to
+`survey-core` and go to https://github.com/surveyjs/survey-library/issues. Report security
+issues by email to info@devsoftbaltic.com, not in public issues.
 
 ## SurveyJS Product Family
 

@@ -107,9 +107,9 @@ Enhancement suggestions are tracked as [GitHub issues](https://github.com/survey
 - **Explain why this enhancement would be useful** to most SurveyJS PDF Generator users. You may also want to point out the other projects that solved it better and which could serve as inspiration.
 
 <!-- omit in toc -->
-#### API gaps found while integrating
+#### API gaps and missing features found while integrating
 
-To report an API gap or a bug, follow [Missing API or found a bug?](./README.md#missing-api-or-found-a-bug) in the README.
+If you, or an AI coding agent working for you, had to work around SurveyJS PDF Generator in application code, built functionality in the application that PDF Generator could provide, or concluded that a problem belongs to PDF Generator, please report it. Follow [Missing API or found a bug?](./README.md#missing-api-or-found-a-bug) in the README: it lists what to include, what to leave out, and the `[Bug]`, `[API gap]` and `[Feature request]` title prefixes. A feature request describes the scenario with generic examples, so we can design the feature for every application that needs it.
 
 Issues created through the GitHub CLI (`gh issue create`) or the GitHub API skip the issue forms. They are welcome as long as the body follows that format.
 

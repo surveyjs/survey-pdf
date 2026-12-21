@@ -1,0 +1,47 @@
+name: Feature request
+description: Functionality that SurveyJS PDF Generator doesn't provide and that you built or need in your application.
+title: "[Feature request] "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        SurveyJS can ship a larger feature within several weeks when we find it important, and the scenarios developers report help us decide. Describe the scenario with generic examples, not your application's domain.
+        Please don't include application code, credentials or real data.
+        Form Library issues go to https://github.com/surveyjs/survey-library/issues.
+  - type: input
+    id: version
+    attributes:
+      label: Package and version
+      description: For example, survey-pdf 3.4.0, survey-core 3.4.0 and jspdf 4.2.1.
+      placeholder: survey-pdf 3.4.0, survey-core 3.4.0, jspdf 4.2.1
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: Scenario
+      description: What should the generated PDF contain or allow, and why?
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Generic examples
+      description: One or more made-up examples, such as a survey JSON, made-up survey data, PDF options and what the PDF should show.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: What you do today instead
+      description: The functionality you built in your application, a workaround, or "not possible yet".
+    validations:
+      required: false
+  - type: textarea
+    id: expected
+    attributes:
+      label: How you would expect to enable it
+      description: For example, a PDF option, a property, an event or a method, and how you would use it.
+    validations:
+      required: false
