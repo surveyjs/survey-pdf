@@ -1,9 +1,35 @@
 (<any>window)['HTMLCanvasElement'].prototype.getContext = async () => {
     return {};
 };
-import { test } from 'vitest';
+import { test, expect } from 'vitest';
 import { checkFlatSnapshot } from './snapshot_helper';
+import { SurveyPDF } from '../src/survey';
+import { FlatSurvey } from '../src/flat_layout/flat_survey';
+import { TestHelper } from '../src/helper_test';
+import { IPdfBrick } from '../src/pdf_render/pdf_brick';
 import '../src/flat_layout/flat_dropdown';
+
+function findBricks(node: any, brickType: string): IPdfBrick[] {
+    const found: IPdfBrick[] = [];
+    const visit = (item: any) => {
+        if (!item) return;
+        if (Array.isArray(item)) {
+            item.forEach(visit);
+            return;
+        }
+        if (item.constructor?.name === brickType) {
+            found.push(item);
+        }
+        if (Array.isArray(item.bricks)) {
+            item.bricks.forEach(visit);
+        }
+        if (item.textBrick) {
+            visit(item.textBrick);
+        }
+    };
+    visit(node);
+    return found;
+}
 
 test('Check dropdown', async () => {
     const json: any = {
@@ -158,4 +184,40 @@ test('Check item comment', async () => {
             };
         },
     });
+});
+test('Dropdown value brick uses controller font name', async () => {
+    const json: any = {
+        elements: [
+            {
+                type: 'dropdown',
+                name: 'q1',
+                choices: ['Diğer'],
+                defaultValue: 'Diğer'
+            }
+        ]
+    };
+    const survey = new SurveyPDF(json, TestHelper.defaultOptions);
+    const flats = await new FlatSurvey(survey, survey.docController, survey.style.survey).generateFlats();
+    const dropdownBricks = findBricks(flats as any, 'DropdownBrick');
+    expect(dropdownBricks.length).toBeGreaterThan(0);
+    expect((dropdownBricks[0] as any).style.fontName).toBe(survey.docController.fontName);
+});
+test('Readonly dropdown value uses controller font name', async () => {
+    const json: any = {
+        elements: [
+            {
+                type: 'dropdown',
+                name: 'q1',
+                choices: ['Diğer'],
+                defaultValue: 'Diğer',
+                readOnly: true
+            }
+        ]
+    };
+    const survey = new SurveyPDF(json, TestHelper.defaultOptions);
+    survey.readOnly = true;
+    const flats = await new FlatSurvey(survey, survey.docController, survey.style.survey).generateFlats();
+    const textBricks = findBricks(flats as any, 'TextBrick').filter((brick: any) => brick.options?.text === 'Diğer');
+    expect(textBricks.length).toBeGreaterThan(0);
+    expect((textBricks[0] as any).style.fontName).toBe(survey.docController.fontName);
 });
