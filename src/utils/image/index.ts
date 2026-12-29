@@ -5,7 +5,7 @@ export interface IImageInfo {
     height: number;
 }
 export interface IImageUtils {
-    getImageInfo(url: string): Promise<IImageInfo>;
+    getImageInfo(url: string, allowedHosts?: Array<string>): Promise<IImageInfo>;
     applyImageFit(imageInfo: IImageInfo, imageFit: 'cover' | 'fill' | 'contain', targetWidth: number, targetHeight: number): Promise<IImageInfo>;
     clear(): void;
 }
@@ -16,18 +16,20 @@ export class BaseImageUtils implements IImageUtils {
     protected getImageId(): string {
         return `image_${this.imageId++}`;
     }
-    protected async _getImageInfo(url: string): Promise<IImageInfo> {
+    protected async _getImageInfo(url: string, allowedHosts?: Array<string>): Promise<IImageInfo> {
         return { data: url, width: 0, height: 0, id: this.getImageId() };
     }
-    async getImageInfo(url: string): Promise<IImageInfo> {
-        if(!this.hash[url]) {
+    async getImageInfo(url: string, allowedHosts?: Array<string>): Promise<IImageInfo> {
+        // The cache is shared between documents that can allow different hosts
+        const key = allowedHosts?.length ? JSON.stringify([url, allowedHosts]) : url;
+        if(!this.hash[key]) {
             try {
-                this.hash[url] = await this._getImageInfo(url);
+                this.hash[key] = await this._getImageInfo(url, allowedHosts);
             } catch {
-                this.hash[url] = this.emptyImage;
+                this.hash[key] = this.emptyImage;
             }
         }
-        return this.hash[url];
+        return this.hash[key];
     }
     async applyImageFit(imageInfo: IImageInfo, imageFit: 'cover' | 'fill' | 'contain', targetWidth: number, targetHeight: number): Promise<IImageInfo> {
         if(imageFit == 'fill') {

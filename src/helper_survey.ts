@@ -403,7 +403,7 @@ export class SurveyHelper {
         controller: DocController, options: { link: string, width: number, height: number, objectFit?: 'cover' | 'contain' | 'fill' }, applyImageFit?: boolean): Promise<IPdfBrick> {
         const imageUtils = getImageUtils();
 
-        let imageInfo = await imageUtils.getImageInfo(options.link);
+        let imageInfo = await imageUtils.getImageInfo(options.link, controller.allowedImageHosts);
         if(applyImageFit ?? controller.applyImageFit) {
             imageInfo = await imageUtils.applyImageFit(imageInfo, options.objectFit || 'fill', options.width, options.height);
         }
@@ -783,7 +783,7 @@ export class SurveyHelper {
         let defaultHeightPt: number = defaultImageHeight && SurveyHelper.parseWidth(defaultImageHeight, SurveyHelper.getPageAvailableWidth(controller), 1, 'px');
 
         if(SurveyHelper.isSizeEmpty(imageWidth) || SurveyHelper.isHeightEmpty(imageHeight)) {
-            const imageSize = await getImageUtils().getImageInfo(imageLink);
+            const imageSize = await getImageUtils().getImageInfo(imageLink, controller.allowedImageHosts);
             if(!SurveyHelper.isSizeEmpty(imageWidth)) {
                 if(imageSize && imageSize.width) {
                     heightPt = imageSize.height * widthPt / imageSize.width;
