@@ -214,6 +214,10 @@ export interface IDocOptions {
      */
     applyImageFit?: boolean;
 
+    // Node.js only. Hosts with internal addresses from which images can be loaded, for example,
+    // ["localhost:3000", "files.intranet"]. An entry without a port allows all ports.
+    allowedImageHosts?: Array<string>;
+
     /**
      * Specifies whether the PDF document contains text in right-to-left languages.
      *
@@ -246,6 +250,7 @@ export class DocOptions implements IDocOptions {
     protected _readonlyRenderAs: 'auto' | 'text' | 'acroform';
     protected _compress: boolean;
     protected _applyImageFit: boolean;
+    protected _allowedImageHosts: Array<string>;
     protected _useLegacyBooleanRendering: boolean;
     protected _isRTL: boolean;
     protected _tagboxSelectedChoicesOnly: boolean;
@@ -308,6 +313,7 @@ export class DocOptions implements IDocOptions {
         this._readonlyRenderAs = options.readonlyRenderAs || 'auto';
         this._compress = options.compress || false;
         this._applyImageFit = options.applyImageFit || false;
+        this._allowedImageHosts = options.allowedImageHosts || [];
         this._useLegacyBooleanRendering = options.useLegacyBooleanRendering || false;
         this._isRTL = options.isRTL || false;
         this._tagboxSelectedChoicesOnly = options.tagboxSelectedChoicesOnly || false;
@@ -356,6 +362,9 @@ export class DocOptions implements IDocOptions {
     }
     public get applyImageFit(): boolean {
         return this._applyImageFit;
+    }
+    public get allowedImageHosts(): Array<string> {
+        return this._allowedImageHosts;
     }
     public get useLegacyBooleanRendering(): boolean {
         return this._useLegacyBooleanRendering;

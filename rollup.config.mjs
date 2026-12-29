@@ -99,13 +99,21 @@ const external = [
     'survey-core',
     'image-size',
     'node-fetch',
+    'dns',
+    'http',
+    'https',
+    'net',
 ];
 const umdGlobals =
 {
     'survey-core': 'Survey',
     'jspdf': 'jspdf',
     'image-size': 'image-size',
-    'node-fetch': 'node-fetch'
+    'node-fetch': 'node-fetch',
+    'dns': 'dns',
+    'http': 'http',
+    'https': 'https',
+    'net': 'net'
 };
 const globalName = 'SurveyPDF';
 
